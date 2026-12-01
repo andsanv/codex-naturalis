@@ -26,9 +26,9 @@
 
 <AnchorPane fx:id="mainAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onScroll="#handleTrackpadDrag" prefHeight="900.0" prefWidth="1440.0" stylesheets="@../../css/gameView.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.gui.controllers.GameController">
    <children>
-      <StackPane fx:id="mainStackPane" onScroll="#handleTrackpadDrag" onZoom="#handleZoom" prefHeight="900.0" prefWidth="1440.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <StackPane fx:id="mainStackPane" alignment="TOP_LEFT" onScroll="#handleTrackpadDrag" onZoom="#handleZoom" prefHeight="900.0" prefWidth="1440.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ScrollPane fx:id="defaultScrollPane" focusTraversable="false" hbarPolicy="NEVER" onScroll="#handleTrackpadDrag" prefHeight="900.0" prefWidth="1440.0" vbarPolicy="NEVER" StackPane.alignment="CENTER">
+            <ScrollPane fx:id="defaultScrollPane" focusTraversable="false" hbarPolicy="NEVER" onMouseClicked="#handleOnMouseClickedLeftPanelButton" onScroll="#handleTrackpadDrag" prefHeight="900.0" prefWidth="1440.0" vbarPolicy="NEVER" StackPane.alignment="CENTER">
                <content>
                   <GridPane fx:id="defaultGridPane" alignment="CENTER" disable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity">
                      <columnConstraints>
@@ -270,328 +270,338 @@
                   <Insets bottom="810.0" left="20.0" right="20.0" top="20.0" />
                </StackPane.margin>
             </HBox>
-            <VBox maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="320.0" StackPane.alignment="TOP_LEFT">
+            <HBox fx:id="leftSelectionHBox" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="30.0" prefWidth="135.0">
+               <children>
+                  <Button fx:id="objectivesButton" alignment="CENTER" maxHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedObjectivesButton" opacity="0.5" prefHeight="30.0" prefWidth="80.0" text="Objectives">
+                     <padding>
+                        <Insets right="1.0" />
+                     </padding>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <rotationAxis>
+                        <Point3D />
+                     </rotationAxis>
+                  </Button>
+                  <Button fx:id="decksButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedDecksButton" prefHeight="30.0" prefWidth="55.0" text="Decks">
+                     <padding>
+                        <Insets right="1.0" />
+                     </padding>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <rotationAxis>
+                        <Point3D />
+                     </rotationAxis>
+                  </Button>
+               </children>
+               <StackPane.margin>
+                  <Insets left="205.0" top="110.0" />
+               </StackPane.margin>
+            </HBox>
+            <TabPane fx:id="leftTabPane" disable="true" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="735.0" prefWidth="351.5" side="RIGHT" tabClosingPolicy="UNAVAILABLE">
+              <tabs>
+                <Tab fx:id="decksTab" closable="false">
+                  <content>
+                    <AnchorPane fx:id="decksAnchorPane" minHeight="0.0" minWidth="0.0" opacity="0.5" prefHeight="479.0" prefWidth="169.0">
+                           <children>
+                              <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f0e9c4" height="735.0" stroke="#d3cb9b" strokeType="INSIDE" width="320.0" />
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <StackPane prefHeight="55.0" prefWidth="200.0">
+                                       <children>
+                                          <Rectangle fill="#dcd6a0" height="50.0" stroke="#bfb98c" strokeType="INSIDE" width="320.0" />
+                                          <Text fx:id="objectivesText1" fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-text" text="decks" textAlignment="CENTER" translateY="-5.0" />
+                                       </children>
+                                       <padding>
+                                          <Insets top="15.0" />
+                                       </padding>
+                                    </StackPane>
+                                    <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="367.5" prefWidth="320.0">
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                       <children>
+                                          <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
+                                             <children>
+                                                <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="resource cards" StackPane.alignment="CENTER" />
+                                             </children>
+                                          </StackPane>
+                                          <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                             <children>
+                                                <StackPane alignment="BOTTOM_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="10.0" translateX="-15.0">
+                                                   <children>
+                                                      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e3e3e3" height="84.0" stroke="BLACK" strokeType="INSIDE" width="10.0" />
+                                                      <Rectangle fx:id="resourceHealthBar" arcHeight="2.0" arcWidth="2.0" fill="#009a00" height="80.0" stroke="TRANSPARENT" strokeType="INSIDE" width="6.0">
+                                                         <StackPane.margin>
+                                                            <Insets bottom="2.0" />
+                                                         </StackPane.margin>
+                                                      </Rectangle>
+                                                   </children>
+                                                </StackPane>
+                                                <ImageView fx:id="resourceDeckImageView" fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <effect>
+                                                      <DropShadow />
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="12.5" />
+                                             </VBox.margin>
+                                          </HBox>
+                                          <HBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="320.0">
+                                             <children>
+                                                <ImageView fx:id="firstResourceImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <HBox.margin>
+                                                      <Insets left="40.0" />
+                                                   </HBox.margin>
+                                                   <effect>
+                                                      <DropShadow>
+                                                         <color>
+                                                            <Color opacity="0.6000000238418579" />
+                                                         </color>
+                                                      </DropShadow>
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="secondResourceImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <HBox.margin>
+                                                      <Insets right="40.0" />
+                                                   </HBox.margin>
+                                                   <effect>
+                                                      <DropShadow>
+                                                         <color>
+                                                            <Color opacity="0.6000000238418579" />
+                                                         </color>
+                                                      </DropShadow>
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="15.0" />
+                                             </VBox.margin>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="367.5" prefWidth="320.0">
+                                       <children>
+                                          <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
+                                             <children>
+                                                <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="gold cards" StackPane.alignment="CENTER" />
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="-70.0" />
+                                             </VBox.margin>
+                                          </StackPane>
+                                          <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                             <children>
+                                                <StackPane alignment="BOTTOM_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="10.0" translateX="-15.0">
+                                                   <children>
+                                                      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e3e3e3" height="84.0" stroke="BLACK" strokeType="INSIDE" width="10.0" />
+                                                      <Rectangle fx:id="goldHealthBar" arcHeight="2.0" arcWidth="2.0" fill="#009a00" height="80.0" stroke="TRANSPARENT" strokeType="INSIDE" width="6.0">
+                                                         <StackPane.margin>
+                                                            <Insets bottom="2.0" />
+                                                         </StackPane.margin>
+                                                      </Rectangle>
+                                                   </children>
+                                                </StackPane>
+                                                <ImageView fx:id="goldDeckImageView" fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <effect>
+                                                      <DropShadow />
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="12.5" />
+                                             </VBox.margin>
+                                          </HBox>
+                                          <HBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="320.0">
+                                             <VBox.margin>
+                                                <Insets top="15.0" />
+                                             </VBox.margin>
+                                             <children>
+                                                <ImageView fx:id="firstGoldImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <HBox.margin>
+                                                      <Insets />
+                                                   </HBox.margin>
+                                                   <effect>
+                                                      <DropShadow>
+                                                         <color>
+                                                            <Color opacity="0.6000000238418579" />
+                                                         </color>
+                                                      </DropShadow>
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="secondGoldImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="5.0">
+                                                   <image>
+                                                      <Image url="@../../images/cards/backs/86.png" />
+                                                   </image>
+                                                   <HBox.margin>
+                                                      <Insets />
+                                                   </HBox.margin>
+                                                   <effect>
+                                                      <DropShadow>
+                                                         <color>
+                                                            <Color opacity="0.6000000238418579" />
+                                                         </color>
+                                                      </DropShadow>
+                                                   </effect>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </ImageView>
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                  </content>
+                </Tab>
+                <Tab>
+                  <content>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f0e9c4" height="735.0" opacity="0.8" stroke="#d3cb9b" strokeType="INSIDE" width="320.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                              <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <StackPane prefHeight="55.0" prefWidth="200.0">
+                                       <children>
+                                          <Rectangle fill="#dcd6a0" height="50.0" stroke="#bfb98c" strokeType="INSIDE" width="320.0" />
+                                          <Text fx:id="objectivesText" fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-text" text="objectives" textAlignment="CENTER" translateY="-5.0" />
+                                       </children>
+                                       <padding>
+                                          <Insets top="15.0" />
+                                       </padding>
+                                    </StackPane>
+                                    <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefWidth="100.0" VBox.vgrow="NEVER">
+                                       <children>
+                                          <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
+                                             <children>
+                                                <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="common" StackPane.alignment="CENTER" />
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                          </StackPane>
+                                          <ImageView fx:id="firstObjectiveSlot" fitHeight="166.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true">
+                                             <VBox.margin>
+                                                <Insets top="15.0" />
+                                             </VBox.margin>
+                                             <image>
+                                                <Image url="@../../images/cards/backs/86.png" />
+                                             </image>
+                                             <effect>
+                                                <DropShadow height="27.5" radius="13.875" width="30.0">
+                                                   <color>
+                                                      <Color opacity="0.5" />
+                                                   </color>
+                                                </DropShadow>
+                                             </effect>
+                                          </ImageView>
+                                          <ImageView fx:id="secondObjectiveSlot" fitHeight="166.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true">
+                                             <VBox.margin>
+                                                <Insets top="15.0" />
+                                             </VBox.margin>
+                                             <image>
+                                                <Image url="@../../images/cards/backs/86.png" />
+                                             </image>
+                                             <effect>
+                                                <DropShadow height="25.0" radius="13.25" width="30.0">
+                                                   <color>
+                                                      <Color opacity="0.5" />
+                                                   </color>
+                                                </DropShadow>
+                                             </effect>
+                                          </ImageView>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets top="30.0" />
+                                       </VBox.margin>
+                                    </VBox>
+                                    <VBox alignment="TOP_CENTER" prefHeight="285.0" prefWidth="20.0">
+                                       <children>
+                                          <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
+                                             <children>
+                                                <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="secret" StackPane.alignment="CENTER" />
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="25.0" />
+                                             </VBox.margin>
+                                          </StackPane>
+                                          <ImageView fx:id="secretObjectiveSlot" fitHeight="146.66" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" VBox.vgrow="NEVER">
+                                             <VBox.margin>
+                                                <Insets top="15.0" />
+                                             </VBox.margin>
+                                             <image>
+                                                <Image url="@../../images/cards/backs/86.png" />
+                                             </image>
+                                             <effect>
+                                                <DropShadow height="25.0" radius="13.25" width="30.0">
+                                                   <color>
+                                                      <Color opacity="0.5" />
+                                                   </color>
+                                                </DropShadow>
+                                             </effect>
+                                          </ImageView>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                  </content>
+                </Tab>
+              </tabs>
+               <StackPane.margin>
+                  <Insets left="20.0" top="145.0" />
+               </StackPane.margin>
+            </TabPane>
+            <Button fx:id="leftPanelButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedLeftPanelButton" prefHeight="30.0" prefWidth="50.0" text="Close" StackPane.alignment="TOP_LEFT">
                <StackPane.margin>
                   <Insets left="20.0" top="110.0" />
                </StackPane.margin>
-               <children>
-                  <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="320.0">
-                     <children>
-                        <Button fx:id="leftPanelButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedLeftPanelButton" prefHeight="30.0" prefWidth="50.0" text="Close" StackPane.alignment="CENTER_LEFT">
-                           <StackPane.margin>
-                              <Insets />
-                           </StackPane.margin>
-                           <padding>
-                              <Insets right="1.0" />
-                           </padding>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                           <rotationAxis>
-                              <Point3D />
-                           </rotationAxis>
-                        </Button>
-                        <HBox fx:id="leftButtonsHBox" maxWidth="-Infinity" prefHeight="100.0" prefWidth="135.0" StackPane.alignment="CENTER_RIGHT">
-                           <children>
-                              <Button fx:id="objectivesButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedObjectivesButton" prefHeight="30.0" prefWidth="80.0" text="Objectives">
-                                 <padding>
-                                    <Insets right="1.0" />
-                                 </padding>
-                                 <cursor>
-                                    <Cursor fx:constant="HAND" />
-                                 </cursor>
-                                 <rotationAxis>
-                                    <Point3D />
-                                 </rotationAxis>
-                              </Button>
-                              <Button fx:id="decksButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#handleOnMouseClickedDecksButton" opacity="0.5" prefHeight="30.0" prefWidth="55.0" text="Decks">
-                                 <padding>
-                                    <Insets right="1.0" />
-                                 </padding>
-                                 <cursor>
-                                    <Cursor fx:constant="HAND" />
-                                 </cursor>
-                                 <rotationAxis>
-                                    <Point3D />
-                                 </rotationAxis>
-                              </Button>
-                           </children>
-                        </HBox>
-                     </children>
-                  </StackPane>
-                  <TabPane fx:id="leftTabPane" disable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="351.5" side="RIGHT" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-                    <tabs>
-                      <Tab>
-                        <content>
-                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                                 <children>
-                                    <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f0e9c4" height="735.0" stroke="#d3cb9b" strokeType="INSIDE" width="320.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-                                    <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                                       <children>
-                                          <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" VBox.vgrow="NEVER">
-                                             <children>
-                                                <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
-                                                   <children>
-                                                      <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="common" StackPane.alignment="CENTER" />
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets top="35.0" />
-                                                   </VBox.margin>
-                                                </StackPane>
-                                                <ImageView fx:id="firstObjectiveSlot" fitHeight="166.0" fitWidth="248.5" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets top="15.0" />
-                                                   </VBox.margin>
-                                                   <image>
-                                                      <Image url="@../../images/cards/backs/86.png" />
-                                                   </image>
-                                                   <effect>
-                                                      <DropShadow height="27.5" radius="13.875" width="30.0">
-                                                         <color>
-                                                            <Color opacity="0.5" />
-                                                         </color>
-                                                      </DropShadow>
-                                                   </effect>
-                                                </ImageView>
-                                                <ImageView fx:id="secondObjectiveSlot" fitHeight="166.0" fitWidth="248.5" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets top="15.0" />
-                                                   </VBox.margin>
-                                                   <image>
-                                                      <Image url="@../../images/cards/backs/86.png" />
-                                                   </image>
-                                                   <effect>
-                                                      <DropShadow height="25.0" radius="13.25" width="30.0">
-                                                         <color>
-                                                            <Color opacity="0.5" />
-                                                         </color>
-                                                      </DropShadow>
-                                                   </effect>
-                                                </ImageView>
-                                             </children>
-                                          </VBox>
-                                          <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" prefHeight="285.0" prefWidth="20.0">
-                                             <children>
-                                                <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
-                                                   <children>
-                                                      <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="secret" StackPane.alignment="CENTER" />
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets top="10.0" />
-                                                   </VBox.margin>
-                                                </StackPane>
-                                                <ImageView fx:id="secretObjectiveSlot" fitHeight="166.0" fitWidth="248.5" pickOnBounds="true" preserveRatio="true" VBox.vgrow="NEVER">
-                                                   <VBox.margin>
-                                                      <Insets top="15.0" />
-                                                   </VBox.margin>
-                                                   <image>
-                                                      <Image url="@../../images/cards/backs/86.png" />
-                                                   </image>
-                                                   <effect>
-                                                      <DropShadow height="25.0" radius="13.25" width="30.0">
-                                                         <color>
-                                                            <Color opacity="0.5" />
-                                                         </color>
-                                                      </DropShadow>
-                                                   </effect>
-                                                </ImageView>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </AnchorPane>
-                        </content>
-                      </Tab>
-                      <Tab fx:id="decksTab" closable="false">
-                        <content>
-                          <AnchorPane fx:id="decksAnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="479.0" prefWidth="169.0">
-                                 <children>
-                                    <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f0e9c4" height="735.0" stroke="#d3cb9b" strokeType="INSIDE" width="320.0" />
-                                    <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                                       <children>
-                                          <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="367.5" prefWidth="320.0">
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin>
-                                             <children>
-                                                <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
-                                                   <children>
-                                                      <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="resource cards" StackPane.alignment="CENTER" />
-                                                   </children>
-                                                </StackPane>
-                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                                   <children>
-                                                      <StackPane alignment="BOTTOM_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="10.0" translateX="-15.0">
-                                                         <children>
-                                                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e3e3e3" height="84.0" stroke="BLACK" strokeType="INSIDE" width="10.0" />
-                                                            <Rectangle fx:id="resourceHealthBar" arcHeight="2.0" arcWidth="2.0" fill="#009a00" height="80.0" stroke="TRANSPARENT" strokeType="INSIDE" width="6.0">
-                                                               <StackPane.margin>
-                                                                  <Insets bottom="2.0" />
-                                                               </StackPane.margin>
-                                                            </Rectangle>
-                                                         </children>
-                                                      </StackPane>
-                                                      <ImageView fx:id="resourceDeckImageView" fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <effect>
-                                                            <DropShadow />
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets top="12.5" />
-                                                   </VBox.margin>
-                                                </HBox>
-                                                <HBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="320.0">
-                                                   <children>
-                                                      <ImageView fx:id="firstResourceImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <HBox.margin>
-                                                            <Insets left="40.0" />
-                                                         </HBox.margin>
-                                                         <effect>
-                                                            <DropShadow>
-                                                               <color>
-                                                                  <Color opacity="0.6000000238418579" />
-                                                               </color>
-                                                            </DropShadow>
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                      <ImageView fx:id="secondResourceImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <HBox.margin>
-                                                            <Insets right="40.0" />
-                                                         </HBox.margin>
-                                                         <effect>
-                                                            <DropShadow>
-                                                               <color>
-                                                                  <Color opacity="0.6000000238418579" />
-                                                               </color>
-                                                            </DropShadow>
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets top="15.0" />
-                                                   </VBox.margin>
-                                                </HBox>
-                                             </children>
-                                          </VBox>
-                                          <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="367.5" prefWidth="320.0">
-                                             <children>
-                                                <StackPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="200.0">
-                                                   <children>
-                                                      <Text fill="#43271c" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="old-london-button" text="gold cards" StackPane.alignment="CENTER" />
-                                                   </children>
-                                                </StackPane>
-                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                                   <children>
-                                                      <StackPane alignment="BOTTOM_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="10.0" translateX="-15.0">
-                                                         <children>
-                                                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e3e3e3" height="84.0" stroke="BLACK" strokeType="INSIDE" width="10.0" />
-                                                            <Rectangle fx:id="goldHealthBar" arcHeight="2.0" arcWidth="2.0" fill="#009a00" height="80.0" stroke="TRANSPARENT" strokeType="INSIDE" width="6.0">
-                                                               <StackPane.margin>
-                                                                  <Insets bottom="2.0" />
-                                                               </StackPane.margin>
-                                                            </Rectangle>
-                                                         </children>
-                                                      </StackPane>
-                                                      <ImageView fx:id="goldDeckImageView" fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <effect>
-                                                            <DropShadow />
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets top="12.5" />
-                                                   </VBox.margin>
-                                                </HBox>
-                                                <HBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="320.0">
-                                                   <VBox.margin>
-                                                      <Insets top="15.0" />
-                                                   </VBox.margin>
-                                                   <children>
-                                                      <ImageView fx:id="firstGoldImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="-5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <HBox.margin>
-                                                            <Insets />
-                                                         </HBox.margin>
-                                                         <effect>
-                                                            <DropShadow>
-                                                               <color>
-                                                                  <Color opacity="0.6000000238418579" />
-                                                               </color>
-                                                            </DropShadow>
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                      <ImageView fx:id="secondGoldImageView" fitHeight="90.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" translateX="5.0">
-                                                         <image>
-                                                            <Image url="@../../images/cards/backs/86.png" />
-                                                         </image>
-                                                         <HBox.margin>
-                                                            <Insets />
-                                                         </HBox.margin>
-                                                         <effect>
-                                                            <DropShadow>
-                                                               <color>
-                                                                  <Color opacity="0.6000000238418579" />
-                                                               </color>
-                                                            </DropShadow>
-                                                         </effect>
-                                                         <cursor>
-                                                            <Cursor fx:constant="HAND" />
-                                                         </cursor>
-                                                      </ImageView>
-                                                   </children>
-                                                </HBox>
-                                             </children>
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin>
-                                             <padding>
-                                                <Insets top="-30.0" />
-                                             </padding>
-                                          </VBox>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </AnchorPane>
-                        </content>
-                      </Tab>
-                    </tabs>
-                     <VBox.margin>
-                        <Insets bottom="20.0" right="10.0" top="5.0" />
-                     </VBox.margin>
-                  </TabPane>
-               </children>
-            </VBox>
+               <padding>
+                  <Insets right="1.0" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
             <TabPane fx:id="rightTabPane" disable="true" prefHeight="608.0" prefWidth="232.0" side="LEFT" tabClosingPolicy="UNAVAILABLE">
                <tabs>
                   <Tab>
@@ -719,32 +729,53 @@
             </StackPane>
          </children>
       </StackPane>
-      <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#e7e1a8" height="150.0" stroke="#c9c18f" strokeType="INSIDE" width="625.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="407.5" AnchorPane.rightAnchor="407.5" />
-      <HBox fx:id="defaultHandHBox" disable="true" layoutX="446.0" layoutY="659.0" prefHeight="136.0" prefWidth="625.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="407.5" AnchorPane.rightAnchor="407.5">
+      <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f0e9c4" height="160.0" opacity="0.8" stroke="#d3cb9b" strokeType="INSIDE" width="645.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="402.5" AnchorPane.rightAnchor="402.5" />
+      <HBox fx:id="defaultHandHBox" disable="true" layoutX="446.0" layoutY="659.0" prefHeight="130.0" prefWidth="615.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="417.5">
          <children>
             <ImageView fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets />
                </HBox.margin>
                <image>
                   <Image url="@../../images/cards/backs/101.png" />
                </image>
+               <effect>
+                  <DropShadow height="25.5" radius="13.375" width="30.0">
+                     <color>
+                        <Color opacity="0.5" />
+                     </color>
+                  </DropShadow>
+               </effect>
             </ImageView>
             <ImageView fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets left="15.0" />
                </HBox.margin>
                <image>
                   <Image url="@../../images/cards/backs/101.png" />
                </image>
+               <effect>
+                  <DropShadow radius="12.25" width="30.0">
+                     <color>
+                        <Color opacity="0.5" />
+                     </color>
+                  </DropShadow>
+               </effect>
             </ImageView>
             <ImageView fitHeight="130.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  <Insets left="15.0" />
                </HBox.margin>
                <image>
                   <Image url="@../../images/cards/backs/101.png" />
                </image>
+               <effect>
+                  <DropShadow radius="12.25" width="30.0">
+                     <color>
+                        <Color opacity="0.5" />
+                     </color>
+                  </DropShadow>
+               </effect>
             </ImageView>
          </children>
       </HBox>

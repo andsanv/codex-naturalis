@@ -5,6 +5,7 @@ import controller.usermanagement.LobbyInfo;
 import controller.usermanagement.UserInfo;
 import distributed.client.ConnectionHandler;
 import distributed.commands.game.*;
+import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
 import javafx.geometry.*;
 import javafx.scene.paint.Color;
@@ -86,11 +87,11 @@ public class GameController extends Controller {
     @FXML public AnchorPane mainAnchorPane;
     @FXML public StackPane mainStackPane;
     @FXML public TabPane leftTabPane;
+    @FXML public HBox leftSelectionHBox;
     @FXML public Tab decksTab;
     @FXML public AnchorPane decksAnchorPane;
     @FXML public TabPane rightTabPane;
     @FXML public Button leftPanelButton;
-    @FXML public HBox leftButtonsHBox;
     @FXML public Button rightPanelButton;
     @FXML public Button objectivesButton;
     @FXML public Button decksButton;
@@ -686,37 +687,40 @@ public class GameController extends Controller {
         // set up hand hbox
         HBox handHBox = new HBox();
 
-        AnchorPane.setLeftAnchor(handHBox, 407.5);
-        AnchorPane.setRightAnchor(handHBox, 407.5);
-        AnchorPane.setBottomAnchor(handHBox, 20.0);
+        AnchorPane.setLeftAnchor(handHBox, 417.5);
+        AnchorPane.setBottomAnchor(handHBox, 35.0);
+
+        DropShadow dropShadow = new DropShadow();
+        dropShadow.setWidth(30); dropShadow.setHeight(27.75); dropShadow.setRadius(13.94);
+        dropShadow.setColor(Color.color(0, 0, 0, 0.5));
 
         ImageView firstCardImageView = new ImageView(getCardImage(slimGameModel.tokenToHand.get(playerToken).get(0), CardSide.BACK));
         firstCardImageView.setPreserveRatio(true);
         firstCardImageView.setFitWidth(195);
         firstCardImageView.setFitHeight(130);
+        firstCardImageView.setEffect(dropShadow);
 
         ImageView secondCardImageView = new ImageView(getCardImage(slimGameModel.tokenToHand.get(playerToken).get(1), CardSide.BACK));
         secondCardImageView.setPreserveRatio(true);
         secondCardImageView.setFitWidth(195);
         secondCardImageView.setFitHeight(130);
+        secondCardImageView.setEffect(dropShadow);
 
         ImageView thirdCardImageView = new ImageView(getCardImage(slimGameModel.tokenToHand.get(playerToken).get(2), CardSide.BACK));
         thirdCardImageView.setPreserveRatio(true);
         thirdCardImageView.setFitWidth(195);
         thirdCardImageView.setFitHeight(130);
+        thirdCardImageView.setEffect(dropShadow);
 
         handHBox.getChildren().addAll(firstCardImageView, secondCardImageView, thirdCardImageView);
-        HBox.setMargin(firstCardImageView, new Insets(10.0, 0.0, 10.0, 10.0));
-        HBox.setMargin(secondCardImageView, new Insets(10.0, 0.0, 10.0, 10.0));
-        HBox.setMargin(thirdCardImageView, new Insets(10.0, 10.0, 10.0, 10.0));
+        // HBox.setMargin(firstCardImageView, new Insets(10.0, 0.0, 10.0, 10.0));
+        HBox.setMargin(secondCardImageView, new Insets(0.0, 0.0, 0.0, 15.0));
+        HBox.setMargin(thirdCardImageView, new Insets(0.0, 0.0, 0.0, 15.0));
 
         tokenToHandHBox.put(playerToken, handHBox);
 
         // enable structures if the player being initialized is self
-        System.out.println("playertoken: " + playerToken);
-        System.out.println("self playertoken: " + selfPlayerToken);
         if (playerToken == selfPlayerToken) {
-            System.out.println("in");
             firstCardImageView.setOnMouseClicked(this::handleHandMouseClicked);
             firstCardImageView.setOnMouseEntered(this::handleHandMouseEntered);
             firstCardImageView.setOnMouseExited(this::handleHandMouseExited);
@@ -749,7 +753,13 @@ public class GameController extends Controller {
 
     @FXML
     private void handleTrackpadDrag(ScrollEvent event) {
-        moveScene(event.getDeltaX(), event.getDeltaY());
+        // only consider drag when its target is the grid pane or one of its children
+        Node target = (Node) event.getTarget(), parent = target.getParent(), grandParent = parent.getParent();
+
+        if (target instanceof GridPane || parent instanceof GridPane || grandParent instanceof GridPane)
+            moveScene(event.getDeltaX(), event.getDeltaY());
+        // else System.out.println("target: " + event.getTarget());
+
         event.consume();
     }
 
@@ -773,13 +783,11 @@ public class GameController extends Controller {
         currentTranslateY = newTranslateY;
     }
 
+    private void zoomScene(double eventX, double eventY, double zoomFactor) {
+        double newScale = Math.max(minimumZoomScale, Math.min(maximumZoomScale, currentZoomScale * zoomFactor));
 
-    @FXML
-    private void handleZoom(ZoomEvent event) {
-        double newScale = Math.max(minimumZoomScale, Math.min(maximumZoomScale, currentZoomScale * event.getZoomFactor()));
-
-        double tempX = (event.getX() - screenResolution.first / 2.0);   // mouse coords with respect to the center of the window
-        double tempY = (event.getY() - screenResolution.second / 2.0);
+        double tempX = (eventX - screenResolution.first / 2.0);   // mouse coords with respect to the center of the window
+        double tempY = (eventY - screenResolution.second / 2.0);
 
         double relativeX = - currentTranslateX + tempX;     // mouse coords with respect to the center of the grid pane (i.e. game coords)
         double relativeY = - currentTranslateY + tempY;
@@ -791,6 +799,16 @@ public class GameController extends Controller {
         moveScene(relativeX - zoomedX, relativeY - zoomedY);    // first scale then move!! allows to have no outside boundaries behavior
 
         currentZoomScale = newScale;
+    }
+
+    @FXML
+    private void handleZoom(ZoomEvent event) {
+        Node target = (Node) event.getTarget(), parent = target.getParent(), grandParent = parent.getParent();
+
+        if (target instanceof GridPane || parent instanceof GridPane || grandParent instanceof GridPane)
+            zoomScene(event.getX(), event.getY(), event.getZoomFactor());
+        else System.out.println(target);
+
         event.consume();
     }
 
@@ -830,14 +848,16 @@ public class GameController extends Controller {
         currentPlayerToken = playerToken;
     }
 
+    @FXML
     public void handleOnMouseClickedLeftPanelButton(MouseEvent event) {
         leftPanelButton.setText(leftPanelButton.getText().equals("Close") ? "Open" : "Close");
 
-        leftButtonsHBox.setVisible(!leftButtonsHBox.isVisible());
-        leftButtonsHBox.setMouseTransparent(!leftButtonsHBox.isMouseTransparent());
-
         leftTabPane.setVisible(!leftTabPane.isVisible());
         leftTabPane.setMouseTransparent(!leftTabPane.isMouseTransparent());
+
+        leftSelectionHBox.setVisible(!leftSelectionHBox.isVisible());
+        leftSelectionHBox.setMouseTransparent(!leftSelectionHBox.isMouseTransparent());
+
         event.consume();
     }
 
@@ -849,22 +869,25 @@ public class GameController extends Controller {
         event.consume();
     }
 
+    @FXML
     public void handleOnMouseClickedDecksButton(MouseEvent event) {
-        leftTabPane.getSelectionModel().select(1);
+        leftTabPane.getSelectionModel().select(0);
         objectivesButton.setOpacity(0.5);
         decksButton.setOpacity(1);
 
         event.consume();
     }
 
+    @FXML
     public void handleOnMouseClickedObjectivesButton(MouseEvent event) {
-        leftTabPane.getSelectionModel().select(0);
+        leftTabPane.getSelectionModel().select(1);
         objectivesButton.setOpacity(1);
         decksButton.setOpacity(0.5);
 
         event.consume();
     }
 
+    @FXML
     public void handleHandMouseClicked(MouseEvent event) {
         int handIndex = currentHandHBox.getChildren().indexOf((ImageView) event.getTarget());
         if (handIndex < 0 || handIndex > 2) throw new RuntimeException("Illegal index: " + handIndex);
@@ -1510,7 +1533,7 @@ public class GameController extends Controller {
             importantEventPane.setVisible(true);
             importantEventText.setVisible(true);
 
-            FadeTransition fadePaneTransition = new FadeTransition(Duration.seconds(2), importantEventPane);
+            FadeTransition fadePaneTransition = new FadeTransition(Duration.seconds(0.5), importantEventPane);
             fadePaneTransition.setDelay(Duration.seconds(3));
             fadePaneTransition.setFromValue(1);
             fadePaneTransition.setToValue(0);

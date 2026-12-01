@@ -40,3 +40,8 @@
     -fx-font-family: 'Old London';
     -fx-font-size: 35;
 }
+
+.old-london-text {
+    -fx-font-family: 'Old London';
+    -fx-font-size: 45;
+}
